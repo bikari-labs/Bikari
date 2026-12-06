@@ -1,0 +1,6 @@
+{
+  "name": "بیکاری",
+  "description": "جایی برای تلف کردن وقت به شکل حرفه‌ای! وب‌اپلیکیشن سرگرمی فارسی با ۶ بازی تعاملی و خلاقانه به سبک neal.fun.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
