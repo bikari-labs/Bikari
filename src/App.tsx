@@ -6,12 +6,14 @@ import { SettleThisGame } from './games/SettleThisGame';
 import { ParallelParkGame } from './games/ParallelParkGame';
 import { FindCrowdGame } from './games/FindCrowdGame';
 import { RealPriceGame } from './games/RealPriceGame';
+import { IranDinoGame } from './games/IranDinoGame';
 import { isRedButtonCompleted } from './games/redButtonEngine';
 import { isDrawMemoryCompleted } from './data/memoryShapes';
 import { isSettleThisCompleted } from './data/settleDebates';
 import { isParallelParkCompleted } from './games/parallelParkEngine';
 import { isFindCrowdCompleted } from './games/findCrowdEngine';
 import { isRealPriceCompleted } from './data/realPriceItems';
+import { isIranDinoCompleted } from './games/iranDinoEngine';
 import { sound } from './utils/sound';
 
 type AppRoute =
@@ -21,7 +23,8 @@ type AppRoute =
   | 'settle-this'
   | 'parallel-park'
   | 'find-crowd'
-  | 'real-price';
+  | 'real-price'
+  | 'iran-dino';
 
 function resolveRouteFromLocation(): AppRoute {
   if (typeof window === 'undefined') return 'home';
@@ -33,10 +36,12 @@ function resolveRouteFromLocation(): AppRoute {
   if (hash === 'parallel-park') return 'parallel-park';
   if (hash === 'find-crowd') return 'find-crowd';
   if (hash === 'real-price') return 'real-price';
+  if (hash === 'iran-dino') return 'iran-dino';
 
   if (!hash) {
     const params = new URLSearchParams(window.location.search);
     const auto = params.get('autostart');
+    if (auto === 'iran-dino') return 'iran-dino';
     if (auto === 'real-price') return 'real-price';
     if (auto === 'find-crowd') return 'find-crowd';
     if (auto === 'parallel-park') return 'parallel-park';
@@ -56,6 +61,7 @@ function readCompletedGameIds(): string[] {
   if (isParallelParkCompleted()) ids.push('parallel-park');
   if (isFindCrowdCompleted()) ids.push('find-crowd');
   if (isRealPriceCompleted()) ids.push('real-price');
+  if (isIranDinoCompleted()) ids.push('iran-dino');
   return ids;
 }
 
@@ -175,6 +181,17 @@ export default function App() {
     );
   }
 
+  if (route === 'iran-dino') {
+    return (
+      <IranDinoGame
+        muted={muted}
+        onToggleMute={handleToggleMute}
+        onBackHome={() => navigateTo('home')}
+        onComplete={refreshCompleted}
+      />
+    );
+  }
+
   return (
     <HomeHub
       muted={muted}
@@ -187,7 +204,8 @@ export default function App() {
           slug === 'settle-this' ||
           slug === 'parallel-park' ||
           slug === 'find-crowd' ||
-          slug === 'real-price'
+          slug === 'real-price' ||
+          slug === 'iran-dino'
         ) {
           navigateTo(slug);
         }

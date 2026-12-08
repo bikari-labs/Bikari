@@ -541,7 +541,7 @@ export function HomeHub({
             className="mb-8 sm:mb-10 rounded-3xl bg-gradient-to-l from-amber-200 via-yellow-100 to-amber-200 border-[2.5px] border-amber-500 shadow-[0_6px_0_0_rgba(217,119,6,0.25),0_16px_32px_-12px_rgba(245,158,11,0.35)] px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-4"
           >
             <p className="text-center sm:text-right text-sm sm:text-lg font-black text-amber-950 leading-relaxed">
-              👑 تبریک! هر ۶ بازی بیکاری رو تموم کردی — تو رسماً رئیس‌جمهور بیکاری هستی!
+              👑 تبریک! هر {toPersianDigits(totalGamesCount)} بازی بیکاری رو تموم کردی — تو رسماً رئیس‌جمهور بیکاری هستی!
             </p>
             <button
               type="button"

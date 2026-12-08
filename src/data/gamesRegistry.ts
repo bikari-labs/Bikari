@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import {
   DrawMemorySvg,
   FindCrowdSvg,
+  IranDinoSvg,
   ParallelParkSvg,
   RealPriceSvg,
   RedButtonSvg,
@@ -102,5 +103,17 @@ export const GAMES_REGISTRY: GameEntry[] = [
     matchProfile:
       'حدس قیمت واقعی موز ۶ میلیون دلاری پایه مانیتور اپل گرون ارزون حراج دلار خرید پول عجیب',
     Icon: RealPriceSvg,
+  },
+  {
+    id: 'iran-dino',
+    slug: 'iran-dino',
+    title: 'دویدنِ ایرانی',
+    subtitle: 'مثل دایناسور کروم بپر و جاخالی بده؛ تو خونه بابا و حیاط مدرسه!',
+    status: 'active',
+    themeColor: '#E11D48',
+    cardBg: '#FFF1F2',
+    matchProfile:
+      'دویدن ایرانی دایناسور کروم پریدن جاخالی دمپایی ابری بابا سبیل زنگ تفریح مدرسه ناظم خونه مامان سرعت رکورد',
+    Icon: IranDinoSvg,
   },
 ];
